@@ -13,6 +13,10 @@ interface UserProfile {
 
 // 2. פונקציה לשליפת המידע מהשרת
 async function getProfile(userId: string): Promise<UserProfile | null> {
+  console.log(
+    `🔍 Checking Vercel Logs: Attempting to fetch data for UserID: ${userId}`,
+  );
+
   // 1. Try to fetch from real server (This will fail for now, which is expected)
   try {
     // We use a placeholder URL since you don't know the real one yet.
@@ -26,7 +30,7 @@ async function getProfile(userId: string): Promise<UserProfile | null> {
 
     if (res.ok) return res.json();
   } catch (error) {
-    console.log("Backend not ready, switching to Mock Data");
+    console.log("Backend not ready, switching to the Mock Data");
   }
 
   // 2. FALLBACK: Return Mock Data (So the site looks good on Vercel)
@@ -34,7 +38,7 @@ async function getProfile(userId: string): Promise<UserProfile | null> {
   return {
     firstName: "דניאל", // Demo Name
     lastName: "כהן",
-    profilePicture: "/assets/placeholder-user.jpeg", // Make sure this image exists in public/assets!
+    profilePicture: "/assets/Vme_logo.png", // Make sure this image exists in public/assets!
     video: {
       // You can put a link to a real MP4 here if you want to test the video player
       playbackUrl: "",
